@@ -1,0 +1,35 @@
+/* Workbench frames share the Ant Design tokens used by its controls. */
+.business-workbench .business-live-workbench > :is(.panel, .customer-selection-mask) {
+ border: var(--workbench-border);
+ border-radius: var(--workbench-border-radius);
+}
+
+.business-workbench .business-live-workbench :is(
+ .chat-header, .composer, .stage-overview, .recommendation.reception-card, .reception-nav
+) {
+ border-color: var(--workbench-border-color);
+}
+
+.business-workbench .business-live-workbench :is(
+ .target-product-item:not(.is-selected), .customer-status-card, .intent-action-card, .metric-action
+) {
+ border: var(--workbench-border);
+}
+
+.business-workbench .business-live-workbench :is(
+ .target-product-item, .customer-status-card, .intent-action-card, .metric
+) {
+ border-radius: var(--workbench-border-radius);
+}
+
+.business-workbench .business-live-workbench .messages .business-preview-message-content {
+ border-radius: var(--workbench-border-radius);
+}
+
+.business-workbench .business-live-workbench .ant-btn:not(.ant-btn-circle):not(.ant-btn-text):not(.ant-btn-link) {
+ border-radius: var(--workbench-border-radius);
+}
+
+.business-workbench .business-live-workbench .ant-btn:not(:focus-visible) {
+ box-shadow: none;
+}

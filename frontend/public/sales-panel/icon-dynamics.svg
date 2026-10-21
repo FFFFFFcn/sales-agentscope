@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-dynamics</title>
+    <defs>
+        <ellipse id="path-1" cx="14.4999881" cy="14.5" rx="14.4999881" ry="14.5"></ellipse>
+        <filter x="-25.9%" y="-25.9%" width="151.7%" height="151.7%" filterUnits="objectBoundingBox" id="filter-2">
+            <feGaussianBlur stdDeviation="7" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="1" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 1   0 0 0 0 1   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="画板" transform="translate(-52, -330)">
+            <g id="编组-62备份" transform="translate(34.4548, 29.7206)">
+                <g id="编组-50" transform="translate(-0, 0)">
+                    <g id="编组-23" transform="translate(17.7708, 300.9)">
+                        <g id="椭圆形" fill="black" fill-opacity="1">
+                            <use filter="url(#filter-2)" xlink:href="#path-1"></use>
+                        </g>
+                        <g id="编组-22" transform="translate(7.658, 8.7417)" fill="#FFFFFF">
+                            <rect id="矩形" x="0" y="2.97208596" width="3.53658247" height="9.02871535" rx="0.5"></rect>
+                            <rect id="矩形备份-9" x="10.1474272" y="0" width="3.53658247" height="12.0008013" rx="0.5"></rect>
+                            <rect id="矩形备份-8" x="5.07371358" y="4.85737853" width="3.53658247" height="7.14342278" rx="0.5"></rect>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

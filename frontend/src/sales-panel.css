@@ -1,0 +1,174 @@
+/* Sketch frame "3" (画板 3): 567.5 px customer card — profile 0-144.5, stage 144.5-299. */
+.sketch-sales { font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif; color: #303133; border-color: #dcdfe6; }
+.sketch-sales .intel-scroll { display: flex; flex-direction: column; }
+
+/* Card shell: 矩形 — linear #e4f2fd → #fff along a 4.5° near-vertical axis. */
+.sketch-sales .customer-card {
+  flex-shrink: 0;
+  background: linear-gradient(184.5deg, #e4f2fd 0%, #fff 31%);
+}
+
+/* --- Profile, 0 → 144.5 px ---------------------------------------------- */
+.sketch-sales .profile { position: relative; min-height: 120.5px; padding: 17px 14px 9.5px 22px; }
+.sketch-sales .profile-main { gap: 4px; }
+.sketch-sales .profile-identity { gap: 8px; }
+.sketch-sales .profile-main.name-only { align-self: center; }
+.sketch-sales .profile-contact { gap: 6px; align-items: flex-start; height: 21px; }
+.sketch-sales .profile-edit-mark { font-size: 11px; color: #333; }
+.sketch-sales .profile-dial { width: 13px; min-width: 13px; height: 21px; padding: 0; color: #231f20; }
+.sketch-sales .profile-watermark { position: absolute; width: 52.412px; height: 42px; top: 20px; right: 17px; pointer-events: none; }
+.sketch-sales .profile .purchase-type { border: 0; border-radius: 15px; background: #feefc1; color: #be7900; font-size: 15px; line-height: 30px; height: 30px; padding: 0 10px; margin: 0 0 0 20px; }
+.sketch-sales .profile-tags { margin: 16px 0 0; min-height: 24px; gap: 8px; }
+.sketch-sales .profile-meta { margin-top: 8px; gap: 0 10px; }
+.sketch-sales .profile-label { flex: 0 0 33px; width: auto; margin: 0; color: #6a6a6a; font-size: 14px; line-height: 20px; }
+.sketch-sales .profile-field { gap: 10px; }
+.sketch-sales .profile-value, .sketch-sales .profile-meta .ant-tag { font-size: 14px; line-height: 24px; color: #303133; }
+.sketch-sales .profile-tags .ant-tag, .sketch-sales .profile-meta .ant-tag { border: 0; border-radius: 4px; background: #f2f6fc; padding: 0 9px; height: 24px; line-height: 24px; margin: 0; }
+.sketch-sales .profile-tags .ant-btn-dashed { width: 24px; height: 24px; min-width: 24px; padding: 0; border-radius: 4px; border-color: #d9d9d9; background: #fff; color: #303133; box-shadow: none; }
+.sketch-sales .profile-tags .ant-btn-dashed:hover { border-color: #b9bcc2; color: #303133; }
+
+/* --- Stage progress, 144.5 → 299 px ------------------------------------- */
+.sketch-sales .stage-overview { padding: 6px 18px; border-top: 1px solid #dcdfe6; }
+.sketch-sales .stage-neighborhood { display: flex; justify-content: space-between; padding-inline: 38.5px; margin: 0; }
+.sketch-sales .stage-level { width: 63px; grid-template-rows: 20px 63px; gap: 2px; }
+.sketch-sales .stage-level > .ant-typography { font-size: 12px; line-height: 20px; color: #303133; }
+.sketch-sales .stage-circle, .sketch-sales .stage-level.current .stage-circle, .sketch-sales .stage-level.next .stage-circle {
+  width: 63px; height: 63px; min-width: 0; font-size: 14px; font-weight: 600; border-width: .5px; border-style: solid; text-shadow: none;
+}
+/* 椭圆形 — radial #fff at the centre out to the tinted rim, plus the matching 13 px drop. */
+.sketch-sales .stage-level.previous .stage-circle { color: #024bd5; border-color: #f0f6ff; background: radial-gradient(circle at 50% 50%, #fff, #c5d9fc); box-shadow: 0 2px 13px #cfe0ff; }
+.sketch-sales .stage-level.current .stage-circle { color: #f07a08; border-color: #fff; background: radial-gradient(circle at 50% 50%, #fff, #fee3c8); box-shadow: 0 2px 13px #fee9d4; }
+.sketch-sales .stage-level.next .stage-circle { color: #00773b; border-color: #fff; background: radial-gradient(circle at 50% 50%, #fff, #c9fbdf); box-shadow: 0 2px 13px #d5fbe5; }
+.sketch-sales .stage-circle::before, .sketch-sales .stage-circle::after { display: none; }
+.sketch-sales .stage-level.boundary .stage-circle { color: #a5afbc; border-color: #d9dfe7; background: #f5f7fa; box-shadow: none; }
+
+/* 编组 6 — five tinted runs with a 9 px node on every join; nodes overhang the bar by 4.5 px.
+   The bar fills to the demo percentage: every finished 20 % run keeps its colour and the run the
+   customer is in fills gradually, later runs stay in the grey of the unlit state. The track is a
+   column flex box so the 6 px bar centres on the 9 px node row instead of collapsing its margin. */
+.sketch-sales .stage-track { position: relative; display: flex; flex-direction: column; justify-content: center; height: 9px; margin: 6px 4.5px 0; }
+.sketch-sales .stage-track-bar { position: relative; display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
+.sketch-sales .stage-track-segment { flex-basis: 0; min-width: 0; height: 100%; }
+.sketch-sales .stage-track-node { position: absolute; top: 50%; width: 9px; height: 9px; margin: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px #fff; transform: translate(-50%, -50%); }
+.sketch-sales .stage-total-labels { display: flex; margin: 3px 4.5px 0; }
+.sketch-sales .stage-total-labels .ant-typography { flex-basis: 0; min-width: 0; margin: 0; font-size: 12px; line-height: 20px; text-align: center; }
+
+.sketch-sales .dynamics { padding: 0; flex: 1; border: 1px solid #d9fcf3; background: #f8fbff; }
+.sketch-sales .section-title { display: flex; align-items: center; gap: 7px; min-height: 45px; padding: 6px 16px; margin: 0; background: linear-gradient(100deg,#30baa0,#f1fdf5); border-block: 1px solid #d6f0df; border-radius: 10px 10px 0 0; }
+.sketch-sales .emotion-medium .section-title { background: linear-gradient(100deg,#f5a237,#fff8ef); border-color: #ffe9cd; }
+.sketch-sales .emotion-low .section-title { background: linear-gradient(100deg,#e74348,#fff5f5); border-color: #ffe0e0; }
+.sketch-sales .emotion-unknown .section-title { background: linear-gradient(100deg,#8c98a8,#f7f9fc); border-color: #e2e7ee; }
+.sketch-sales .section-title .ant-typography { color: #fff; font-size: 20px; font-weight: 600; }
+.sketch-sales .dynamics > .section-title { min-height: 36px; padding: 5px 16px; }
+.sketch-sales .dynamics > .section-title > .sketch-icon { width: 18px; height: 18px; }
+.dynamics-heading-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #ffffff66; box-shadow: inset 0 0 5px #ffffffaa; color: #fff; font-size: 18px; }
+.sketch-sales .dynamics-layout { grid-template-columns: minmax(0,1fr) 84px; gap: 10px; padding: 15px 9px 13px 19px; }
+.target-heading { display: flex; align-items: center; gap: 5px; color: #0c70ff; font-size: 14px; min-height: 26px; }
+.sketch-sales .target-heading > .sketch-icon { width: 16px; height: 16px; }
+.target-heading > .anticon { border-radius: 50%; padding: 3px; color: white; background: #0c70ff; font-size: 13px; }
+.target-heading > span:last-child { padding: 3px 6px; background: #e9f2ff; border-radius: 4px; color: #4a8aff; font-size: 12px; }
+.target-products { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; }
+.target-product-list { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2); gap: 8px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.target-product-list::-webkit-scrollbar { display: none; }
+.target-product-item { scroll-snap-align: start; }
+.target-products-next { flex-shrink: 0; }
+.target-product-item { font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: center; flex: 0 0 130px; min-width: 0; padding: 4.5px 9.5px; min-height: 60px; border: 1px solid #ebebeb; border-radius: 6px; background: #f5f9fe; color: #303133; cursor: pointer; }
+.target-product-item.is-selected { border-color: #1677ff; box-shadow: 0 0 0 1px #1677ff inset; }
+.target-product-item strong, .target-product-item span { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.target-product-item strong { font-size: 12px; margin-bottom: 3px; }
+.target-product-item span { font-size: 10px; line-height: 14px; color: #646464; }
+.customer-status-card, .intent-action-card { border-radius: 6px; padding: 10px; border: 1px solid #d9f3e7; background: #f8fffb; }
+.customer-status-card { min-height: 152px; }
+.sketch-sales h3 { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 500; margin: 0 0 7px; color: #2ba96f; line-height: 22px; }
+.sketch-sales h3 .anticon { font-size: 12px; border-radius: 50%; background: #2ba96f; color: white; padding: 3px; }
+.customer-status-card h3:nth-of-type(2) { margin-top: 15px; }
+.sketch-sales .customer-status-card .ant-tag { font-size: 14px; line-height: 24px; border: 0; background: #e0f3f1; color: #303133; border-radius: 4px; }
+.sketch-sales .customer-status-card .period-tag { background: #feefc1; color: #be7900; font-weight: 600; }
+.customer-concerns { background: none; border: 0; padding: 0 4px; text-align: left; font: inherit; font-size: 14px; line-height: 22px; color: #303133; cursor: pointer; }
+.intent-action-card { margin-top: 12px; min-height: 159px; border-color: #f1e0b9; background: #fff9eb; }
+.sketch-sales .intent-action-card h3 { color: #b0632f; }
+.sketch-sales .intent-action-card h3 .anticon { background: #b0632f; }
+.intent-action-card > div { padding: 5px 10px; border-radius: 4px; background: #fff3d8; font-size: 14px; line-height: 22px; }
+.intent-action-card > div + div { margin-top: 7px; }
+.intent-action-card strong { font-weight: 600; }
+.intent-action-card p { margin: 0; font-weight: 400; }
+.sketch-sales .metrics { padding: 7px 0 0; background: none; gap: 5px; align-self: start; }
+.sketch-sales .metric { height: 100px; border: 1px solid #dcdfe6; border-radius: 6px; padding: 6px 0; gap: 2px; background: #fff; }
+.sketch-sales .metric-icon { background: none; width: 34px; height: 34px; }
+.sketch-sales .metric-icon img { max-width: 32px; max-height: 32px; }
+.sketch-sales .metric-action .metric-icon { width: 24px; height: 24px; }
+.sketch-sales .metric-action .metric-icon img { width: 24px; height: 24px; max-width: 24px; max-height: 24px; object-fit: contain; }
+.sketch-sales .metric-title { font-size: 14px; line-height: 20px; color: #646464; white-space: nowrap; }
+.sketch-sales .metric-reading { margin-top: auto; color: #009f68; line-height: 28px; }
+.sketch-sales .metrics .metric:nth-child(2) .metric-reading { color: #fa701b; }
+.sketch-sales .metric-reading strong { font-size: 20px; font-weight: 500; }
+.sketch-sales .metric-emotion { padding-top: 15px; }
+.sketch-sales .metric-emotion .metric-title { color: #303133; }
+.emotion-label { font-size: 12px; color: #00915f; background: #e0fbee; border-radius: 12px; padding: 0 8px; line-height: 20px; }
+.metric-medium .emotion-label { color: #ec8a00; background: #fff2d9; }
+.metric-low .emotion-label { color: #e73535; background: #fff0ef; }
+.metric-unknown .emotion-label { color: #697586; background: #eef1f5; }
+.metric-unknown .metric-icon { color: #697586; font-size: 22px; }
+.sketch-sales .recommendation { padding: 20px 12px 10px 19px; border-color: #d9dfe9; }
+.sketch-sales .reception-card { border-color: #d6deeb; border-radius: 6px; background: #fff; }
+.sketch-sales .reception-card::after { display: none; }
+.sketch-sales .reception-card .ant-card-head { padding: 0 15px; min-height: 34px; background: #f8fbff; border-color: #d6deeb; }
+.sketch-sales .reception-status { font-size: 16px; font-weight: 500; }
+.sketch-sales .reception-card .ant-card-body { padding: 10px 15px 12px; }
+.sketch-sales .script-copy { font-size: 16px; line-height: 27.2px; font-weight: 400; color: #303133; }
+.sketch-sales .script-generation { min-height: 110px; margin-bottom: 10px; }
+.reception-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sketch-sales .intel-footer { display: contents; }
+.sketch-sales .reception-actions .ant-btn { height: 28px; font-size: 14px; border-radius: 16px; padding-inline: 12px; box-shadow: none; }
+@media (min-width:1051px) { .workbench { grid-template-columns: minmax(260px,22%) minmax(320px,1fr) minmax(480px,567px); } }
+@media (max-width:1050px) { .sketch-sales .intel-scroll { overflow: visible; } .sketch-sales .dynamics { border-left: 0; } }
+.sketch-sales .stage-level.current > .ant-typography { color: #303133; }
+.sketch-sales .stage-total { position: relative; }
+
+/* Original Sketch icon artwork includes its own fills and circular backgrounds. */
+.sketch-sales .sketch-icon { display: inline-block; flex-shrink: 0; width: 14px; height: 14px; object-fit: contain; vertical-align: middle; }
+.sketch-sales .sketch-icon-edit { width: 12px; height: 12px; }
+.sketch-sales .sketch-icon-phone { width: 12px; height: 12px; }
+.sketch-sales .sketch-icon-dynamics { width: 29px; height: 29px; }
+.sketch-sales .sketch-icon-target, .sketch-sales .sketch-icon-status, .sketch-sales .sketch-icon-concerns { width: 20px; height: 20px; }
+.sketch-sales .sketch-icon-intent { width: 17px; height: 17px; }
+.sketch-sales .sketch-icon-service { width: 17px; height: 15px; }
+.sketch-sales .sketch-icon-materials { width: 12px; height: 13px; }
+.sketch-sales .ant-btn-primary .sketch-icon-assistant { filter: brightness(0) invert(1); }
+
+.sketch-sales .has-more-products .target-product-list { grid-auto-columns: calc((100% - 8px) / 2); }
+
+/* Keep the sales panel scrollable without a visible scrollbar. */
+.sketch-sales .intel-scroll,
+.sketch-sales .script-generation { scrollbar-width: none; }
+.sketch-sales .intel-scroll::-webkit-scrollbar,
+.sketch-sales .script-generation::-webkit-scrollbar { display: none; }
+
+/* Soft repeating highlight; it sweeps only the lit part of the track, so the
+   unlit run and the progress edge keep the flat Sketch colours. */
+.sketch-sales .stage-track-glow {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sketch-sales .stage-track-glow::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: calc(var(--stage-glow-band, 60) * 1%);
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 12%) 30%, rgb(255 255 255 / 85%) 50%, rgb(255 255 255 / 12%) 70%, transparent 100%) no-repeat;
+  animation: sketch-stage-shimmer 3.8s ease-in-out infinite;
+}
+@keyframes sketch-stage-shimmer {
+  0%, 12% { transform: translateX(-100%); opacity: 0; }
+  25% { opacity: .45; }
+  48% { opacity: .9; }
+  72% { opacity: .45; }
+  88%, 100% { transform: translateX(calc(10000% / var(--stage-glow-band, 60))); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-sales .stage-track-glow::after { animation: none; opacity: 0; }
+}

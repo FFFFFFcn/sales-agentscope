@@ -1,0 +1,134 @@
+/* 滚动条：工作台内可滚动区域统一为细窄圆角滑块，静止时完全隐藏，指针悬停或滚动中才出现
+   （.is-hovered / .is-scrolling 由 scrollbars.ts 维护；不用 :hover，Chrome 不会为它重绘滚动条）。
+   目标滑块 4px、留出 8px 命中与占位宽度，既避免默认滚动条过宽过重，也不会在出现时挤动内容。
+   注意：.target-product-list 与 .sketch-sales .script-generation 在 sales-panel.css
+   中按设计稿刻意隐藏滚动条，这里不要纳入统一列表。 */
+
+.customer-list::-webkit-scrollbar,
+.messages::-webkit-scrollbar,
+.work-summary-dialog .ant-modal-body::-webkit-scrollbar,
+.intel-scroll::-webkit-scrollbar,
+.dynamics-details::-webkit-scrollbar,
+.sales-ai-messages::-webkit-scrollbar,
+.debug-scroll::-webkit-scrollbar,
+.debug-raw pre::-webkit-scrollbar,
+.debug-block pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.customer-list::-webkit-scrollbar-track,
+.messages::-webkit-scrollbar-track,
+.work-summary-dialog .ant-modal-body::-webkit-scrollbar-track,
+.intel-scroll::-webkit-scrollbar-track,
+.dynamics-details::-webkit-scrollbar-track,
+.sales-ai-messages::-webkit-scrollbar-track,
+.debug-scroll::-webkit-scrollbar-track,
+.debug-raw pre::-webkit-scrollbar-track,
+.debug-block pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.customer-list::-webkit-scrollbar-thumb,
+.messages::-webkit-scrollbar-thumb,
+.work-summary-dialog .ant-modal-body::-webkit-scrollbar-thumb,
+.intel-scroll::-webkit-scrollbar-thumb,
+.dynamics-details::-webkit-scrollbar-thumb,
+.sales-ai-messages::-webkit-scrollbar-thumb,
+.debug-scroll::-webkit-scrollbar-thumb,
+.debug-raw pre::-webkit-scrollbar-thumb,
+.debug-block pre::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  background-clip: padding-box;
+}
+
+.customer-list.is-hovered::-webkit-scrollbar-thumb,
+.messages.is-hovered::-webkit-scrollbar-thumb,
+.work-summary-dialog .ant-modal-body.is-hovered::-webkit-scrollbar-thumb,
+.intel-scroll.is-hovered::-webkit-scrollbar-thumb,
+.dynamics-details.is-hovered::-webkit-scrollbar-thumb,
+.sales-ai-messages.is-hovered::-webkit-scrollbar-thumb,
+.debug-scroll.is-hovered::-webkit-scrollbar-thumb,
+.debug-raw pre.is-hovered::-webkit-scrollbar-thumb,
+.debug-block pre.is-hovered::-webkit-scrollbar-thumb {
+  background-color: #cfd8e3;
+}
+
+.customer-list.is-scrolling::-webkit-scrollbar-thumb,
+.messages.is-scrolling::-webkit-scrollbar-thumb,
+.work-summary-dialog .ant-modal-body.is-scrolling::-webkit-scrollbar-thumb,
+.intel-scroll.is-scrolling::-webkit-scrollbar-thumb,
+.dynamics-details.is-scrolling::-webkit-scrollbar-thumb,
+.sales-ai-messages.is-scrolling::-webkit-scrollbar-thumb,
+.debug-scroll.is-scrolling::-webkit-scrollbar-thumb,
+.debug-raw pre.is-scrolling::-webkit-scrollbar-thumb,
+.debug-block pre.is-scrolling::-webkit-scrollbar-thumb {
+  background-color: #a9b6c6;
+}
+
+.customer-list::-webkit-scrollbar-corner,
+.messages::-webkit-scrollbar-corner,
+.work-summary-dialog .ant-modal-body::-webkit-scrollbar-corner,
+.intel-scroll::-webkit-scrollbar-corner,
+.dynamics-details::-webkit-scrollbar-corner,
+.sales-ai-messages::-webkit-scrollbar-corner,
+.debug-scroll::-webkit-scrollbar-corner,
+.debug-raw pre::-webkit-scrollbar-corner,
+.debug-block pre::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.customer-list::-webkit-scrollbar-button,
+.messages::-webkit-scrollbar-button,
+.work-summary-dialog .ant-modal-body::-webkit-scrollbar-button,
+.intel-scroll::-webkit-scrollbar-button,
+.dynamics-details::-webkit-scrollbar-button,
+.sales-ai-messages::-webkit-scrollbar-button,
+.debug-scroll::-webkit-scrollbar-button,
+.debug-raw pre::-webkit-scrollbar-button,
+.debug-block pre::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Chrome 121+ / Safari 18.2+ 同时支持标准属性与 ::-webkit-scrollbar，且标准属性优先级更高；
+   因此标准属性只作为不支持 ::-webkit-scrollbar 的浏览器（如 Firefox）的兜底。 */
+@supports not selector(::-webkit-scrollbar) {
+  .customer-list,
+  .messages,
+  .work-summary-dialog .ant-modal-body,
+  .intel-scroll,
+  .dynamics-details,
+  .sales-ai-messages,
+  .debug-scroll,
+  .debug-raw pre,
+  .debug-block pre {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .customer-list.is-hovered,
+  .messages.is-hovered,
+  .work-summary-dialog .ant-modal-body.is-hovered,
+  .intel-scroll.is-hovered,
+  .dynamics-details.is-hovered,
+  .sales-ai-messages.is-hovered,
+  .debug-scroll.is-hovered,
+  .debug-raw pre.is-hovered,
+  .debug-block pre.is-hovered {
+    scrollbar-color: #cfd8e3 transparent;
+  }
+
+  .customer-list.is-scrolling,
+  .messages.is-scrolling,
+  .work-summary-dialog .ant-modal-body.is-scrolling,
+  .intel-scroll.is-scrolling,
+  .dynamics-details.is-scrolling,
+  .sales-ai-messages.is-scrolling,
+  .debug-scroll.is-scrolling,
+  .debug-raw pre.is-scrolling,
+  .debug-block pre.is-scrolling {
+    scrollbar-color: #a9b6c6 transparent;
+  }
+}

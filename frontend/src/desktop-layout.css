@@ -1,0 +1,89 @@
+/* Desktop workspace uses the viewport below the navigation. */
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+#root > .ant-app { height: 100%; }
+@media (min-width: 1051px) {
+  .app-shell { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+  .topbar.ant-layout-header { flex: 0 0 56px; height: 56px; padding-inline: 20px; }
+  .workbench { flex: 1 1 0; height: auto; min-height: 0; grid-template-rows: minmax(0, 1fr); padding: 12px; margin: 0 auto; }
+  .workbench > .panel { min-height: 0; height: 100%; }
+  .panel-heading, .list-controls, .chat-header, .composer { flex-shrink: 0; }
+  .customer-list, .messages { min-height: 0; overscroll-behavior: contain; }
+  .conversations .panel-heading { min-height: 48px; padding-block: 8px; }
+  .customer-list .ant-menu-item { height: 68px; }
+  .chat-header { min-height: 58px; padding-block: 9px; }
+  .messages { padding: 16px; }
+  .chat-message { margin-bottom: 18px; }
+  .date-divider { margin-bottom: 18px; }
+  .composer { padding: 4px 12px 10px; }
+  .composer-bottom { padding-top: 4px; }
+  .sketch-sales .intel-scroll { flex: 1 1 0; min-height: 0; overscroll-behavior: contain; }
+  .sketch-sales .section-title { min-height: 36px; padding: 4px 14px; }
+  .sketch-sales .section-title .ant-typography { font-size: 18px; }
+  .sketch-sales .dynamics-heading-icon { width: 25px; height: 25px; font-size: 16px; }
+  .sketch-sales .dynamics-layout { padding: 8px 10px 8px 14px; gap: 8px; }
+  .sketch-sales .target-products { margin: 4px 0 6px; }
+  .sketch-sales .target-product-item { min-height: 0; padding-block: 2px; }
+  .sketch-sales .customer-status-card { min-height: 0; padding: 5px 9px; }
+  .sketch-sales h3 { margin-bottom: 4px; line-height: 20px; }
+  .sketch-sales .customer-status-card h3:nth-of-type(2) { margin-top: 5px; }
+  .sketch-sales .intent-action-card { margin-top: 8px; min-height: 0; padding: 5px 9px; }
+  .sketch-sales .intent-action-card > div { padding: 3px 8px; line-height: 21px; }
+  .sketch-sales .intent-action-card > div + div { margin-top: 3px; }
+  .sketch-sales .metrics { padding-top: 3px; }
+  .sketch-sales .metric { height: 92px; }
+  .sketch-sales .metric-emotion { padding-top: 9px; }
+  .sketch-sales .recommendation { padding: 8px 10px; }
+  .sketch-sales .reception-card .ant-card-head { padding-inline: 12px; min-height: 32px; }
+  .sketch-sales .reception-card .ant-card-body { padding: 6px 12px 8px; }
+  .sketch-sales .script-generation { min-height: 0; max-height: 100px; overflow-y: auto; margin-bottom: 6px; }
+  .sketch-sales .script-copy { font-size: 14px; line-height: 23px; }
+  .sketch-sales .reception-status { font-size: 14px; }
+  .sketch-sales .reception-actions { gap: 8px; }
+}
+
+/* Sales dynamics: match the selected Sketch group's card proportions. */
+@media (min-width: 1051px) {
+  .sketch-sales .section-title { min-height: 40px; padding: 5px 16px; }
+  .sketch-sales .section-title .ant-typography { font-size: 20px; }
+  .sketch-sales .dynamics-heading-icon { width: 28px; height: 28px; font-size: 17px; }
+  .sketch-sales .dynamics-layout { grid-template-columns: minmax(0, 1fr) 84px; padding: 10px 9px 8px 19px; gap: 10px; }
+  .sketch-sales .target-products { margin: 8px 0 10px; }
+  .sketch-sales .target-product-list { grid-auto-columns: 130px; }
+  .sketch-sales .target-product-item { min-height: 60px; padding: 4.5px 9.5px; }
+  .sketch-sales .customer-status-card { min-height: 120px; padding: 8px 10px; }
+  .sketch-sales .customer-status-card h3:nth-of-type(2) { margin-top: 9px; }
+  .sketch-sales .metrics { padding-top: 7px; gap: 5px; }
+  .sketch-sales .metric { height: 100px; }
+  .sketch-sales .metric-emotion { padding-top: 15px; }
+}
+@media (min-width: 1051px) {
+  .sketch-sales .recommendation { padding-block: 6px; }
+  .sketch-sales .script-loading { display: block; min-height: 46px; }
+}
+
+/* Keep the reply area to the two lines a suggestion normally needs. */
+@media (min-width: 1051px) {
+  .sketch-sales .script-generation { height: 50px; min-height: 50px; max-height: 50px; }
+  .sketch-sales .script-generation.is-empty { height: 30px; min-height: 30px; max-height: 30px; }
+}
+@media (min-width: 1051px) and (max-height: 950px) {
+  .sketch-sales .customer-status-card { min-height: 0; padding-block: 5px; }
+  .sketch-sales .customer-status-card h3:nth-of-type(2) { margin-top: 5px; }
+  .sketch-sales .target-products { margin-block: 4px 6px; }
+  .sketch-sales .target-product-item { min-height: 0; padding-block: 2px; }
+  .sketch-sales .intent-action-card > div { padding-block: 1px; }
+}
+@media (min-width: 1051px) and (max-height: 950px) {
+  .sketch-sales .dynamics-layout { padding-top: 6px; }
+  .sketch-sales .intent-action-card { margin-top: 4px; }
+}
+
+/* Balance the sales cards against the available desktop panel height. */
+@media (min-width: 1051px) {
+  .sketch-sales .target-products { margin-bottom: 12px; }
+  .sketch-sales .customer-status-card h3:nth-of-type(2) { margin-top: 12px; }
+  .sketch-sales .intent-action-card { margin-top: 12px; }
+  .sketch-sales .intent-action-card > div + div { margin-top: 6px; }
+  .sketch-sales .metrics { gap: 8px; }
+  .sketch-sales .dynamics .dynamics-layout { padding-bottom: 10px; }
+}

@@ -1,0 +1,93 @@
+name: sales-agentscope
+services:
+  runtime:
+    image: ${SALES_RUNTIME_IMAGE:?Set immutable runtime image reference}
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    user: "10001:10001"
+    working_dir: /app
+    read_only: true
+    mem_limit: 3g
+    stop_grace_period: 330s
+    environment:
+      SALES_ENV: production
+      SALES_BIND_HOST: 0.0.0.0
+      SALES_BIND_PORT: "8098"
+      SALES_ALLOWED_ORIGINS: https://ai-dev.xcjk.com:8090
+      SALES_EDGE_AUTH_REQUIRED: "true"
+      SALES_RELEASE_FILE: /app/release.json
+      SALES_BUSINESS_AUTH_CONFIG: /run/secrets/business_auth
+      DEEPSEEK_API_KEY_FILE: /run/secrets/deepseek_api_key
+      SALES_MAINTENANCE_TOKEN_FILE: /run/secrets/maintenance_token
+    volumes:
+      - type: bind
+        source: ${SALES_STATE_DIR:?Set existing state directory}
+        target: /app/.agentscope
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import json, urllib.request;
+          h=json.load(urllib.request.urlopen('http://127.0.0.1:8098/api/health',timeout=4));
+          r=json.load(open('/app/release.json'));
+          assert h['status']=='ok' and h['version']=='2.0.4' and h['reply_runtime']=='python';
+          assert h.get('reception_preparation_version') and h['release']['release_id']==r['release_id'] and h['release']['source_sha256']==r['source_sha256']
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    secrets: [business_auth, deepseek_api_key, maintenance_token]
+    # SDK JNI libraries may be extracted here; noexec would break native library loading.
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=256m,uid=10001,gid=10001"]
+    networks: [sales]
+    deploy:
+      replicas: 1
+    logging: &logging
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  web:
+    image: ${SALES_WEB_IMAGE:?Set immutable web image reference}
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    mem_limit: 256m
+    ports: ["8090:443"]
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SALES_TLS_CERT:?Set existing fullchain PEM path}
+        target: /etc/nginx/tls/fullchain.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SALES_TLS_KEY:?Set existing private key PEM path}
+        target: /etc/nginx/tls/privkey.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      runtime:
+        condition: service_healthy
+    networks: [sales]
+    logging: *logging
+networks:
+  sales:
+    driver: bridge
+secrets:
+  business_auth:
+    file: ${SALES_BUSINESS_AUTH_FILE:?Set business auth JSON path}
+  deepseek_api_key:
+    file: ${SALES_DEEPSEEK_KEY_FILE:?Set DeepSeek key file path}
+  maintenance_token:
+    file: ${SALES_MAINTENANCE_TOKEN_FILE:?Set maintenance token file path}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 567.5 299" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="profile" gradientUnits="userSpaceOnUse" x1="510.0467" y1="-28.1568" x2="497.3377" y2="92.6950">
+      <stop stop-color="#e4f2fd"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#profile)" d="M0 0h567.5v299H0z"/>
+</svg>

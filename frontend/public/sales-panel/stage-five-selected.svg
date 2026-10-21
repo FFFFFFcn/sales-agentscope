@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="533px" height="10px" viewBox="0 0 533 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>stage-five-selected</title>
+    <defs>
+        <linearGradient x1="50%" y1="50%" x2="98.9086454%" y2="50%" id="linearGradient-1">
+            <stop stop-color="#FEAC21" offset="0%"></stop>
+            <stop stop-color="#ED831F" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="3.29890749%" y1="50%" x2="97.9232267%" y2="50%" id="linearGradient-2">
+            <stop stop-color="#DAE7FD" offset="0%"></stop>
+            <stop stop-color="#024BD5" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="-" transform="translate(-1354, -337)">
+            <g id="编组-9" transform="translate(1336.8464, 90.7955)">
+                <g id="编组-48" transform="translate(18.0269, 154.2045)">
+                    <g id="编组-6" transform="translate(0, 92.6932)">
+                        <rect id="矩形备份-2" fill="#D3F3E1" x="133.626231" y="1.5" width="390.5" height="6"></rect>
+                        <rect id="矩形备份-21" fill="#FDCFAD" x="133.626231" y="1.5" width="235.5" height="6" rx="3"></rect>
+                        <rect id="矩形备份-7" fill="url(#linearGradient-1)" x="7.12623052" y="1.5" width="205" height="6"></rect>
+                        <rect id="矩形备份-10" fill="url(#linearGradient-2)" x="7.12623052" y="1.5" width="99" height="6"></rect>
+                        <circle id="椭圆形" fill="#DAE7FD" cx="4.5" cy="4.5" r="4.5"></circle>
+                        <circle id="椭圆形备份-3" stroke="#FFFFFF" fill="#EE8620" cx="212.126231" cy="4.5" r="4"></circle>
+                        <circle id="椭圆形备份-5" stroke="#FFFFFF" fill="#FDAA21" cx="105.126231" cy="4.5" r="4"></circle>
+                        <circle id="椭圆形备份-2" fill="#D3F3E1" cx="526.946231" cy="4.5" r="4.5"></circle>
+                        <circle id="椭圆形备份-4" stroke="#FFFFFF" fill="#FDCFAD" cx="366.946231" cy="4.5" r="4"></circle>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

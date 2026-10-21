@@ -1,0 +1,2 @@
+.chat-message-viewport{position:relative;display:flex;flex:1;min-height:0;flex-direction:column}
+.jump-to-latest{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3}

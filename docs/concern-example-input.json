@@ -1,0 +1,10 @@
+{
+  "binding": {
+    "scope": "synthetic", "customer_id": "example-customer", "profile_id": "example-profile",
+    "conversation_id": "example-conversation", "request_id": "example-price-concern",
+    "message_key": "example-message-1", "seq": 1, "profile_version": 0
+  },
+  "messages": [{"message_key": "example-message-1", "seq": 1, "role": "customer", "text": "多少钱。怕买了没用"}],
+  "current_message": {"message_key": "example-message-1", "seq": 1, "role": "customer", "text": "多少钱。怕买了没用"},
+  "business_materials": {"price": "合成测试商品A售价100元，仅用于隔离测试。"}
+}

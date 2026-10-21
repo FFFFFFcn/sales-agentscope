@@ -1,0 +1,5 @@
+.business-live-workbench .concern-transition{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+.concern-transition-content{display:flow-root;min-height:1lh}

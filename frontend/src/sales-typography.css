@@ -1,0 +1,63 @@
+/* Typography from Sketch frame "3" — PingFang SC.
+   Sketch fontWeight 5 → 500 (Medium). Sketch 6 and 8 both resolve to the heaviest
+   PingFang SC face available (Semibold); canvas measurement showed 600/700/800 rendering
+   identically, so the design's two upper levels share 600. */
+.sketch-sales { --reply-font-size: 14px; --reply-line-height: 23px; font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+.sketch-sales .profile .profile-name { font-size: 15px; font-weight: 600; line-height: 21px; height: 21px; color: #303133; }
+.sketch-sales .profile .profile-identity > .ant-typography { font-size: 15px; font-weight: 500; line-height: 21px; color: #303133; }
+.sketch-sales .profile .profile-phone { font-size: 15px; font-weight: 600; line-height: 21px; height: 21px; color: #222; }
+.sketch-sales .profile .purchase-type { font-size: 15px; font-weight: 600; color: #be7900; }
+.sketch-sales .profile .profile-label { font-size: 14px; line-height: 20px; font-weight: 500; color: #6a6a6a; }
+.sketch-sales .profile .profile-value, .sketch-sales .profile-meta .ant-tag { font-size: 14px; line-height: 24px; font-weight: 600; color: #303133; }
+.sketch-sales .profile .profile-tags .ant-tag.profile-value { font-size: 12px; }
+.sketch-sales .profile .profile-empty { font-weight: 400; color: #6a6a6a; }
+.sketch-sales .profile-meta .profile-field:last-child .profile-label { font-size: 15px; line-height: 21px; }
+.sketch-sales .profile-meta .profile-field:last-child .profile-value { font-size: 15px; line-height: 21px; }
+.sketch-sales .stage-level > .ant-typography, .sketch-sales .stage-level.current > .ant-typography { font-size: 12px; line-height: 20px; font-weight: 500; color: #303133; }
+.sketch-sales .stage-level .stage-circle { font-size: 14px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+.sketch-sales .stage-level.previous .stage-circle, .sketch-sales .stage-level.next .stage-circle { font-size: 12px; }
+.sketch-sales .stage-level.previous .stage-circle { color: #024bd5; }
+.sketch-sales .stage-level.current .stage-circle { color: #f07a08; }
+.sketch-sales .stage-level.next .stage-circle { color: #00773b; }
+.sketch-sales .stage-total-labels .ant-typography, .sketch-sales .stage-total-labels strong { font-size: 12px; line-height: 20px; font-weight: 600; }
+.sketch-sales .dynamics > .section-title .ant-typography, .sketch-sales .dynamics > .section-title strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+.sketch-sales .target-heading strong { font-size: 15px; line-height: 21px; font-weight: 600; color: #0c70ff; }
+.sketch-sales .target-heading > span:last-child { font-size: 13px; line-height: 18px; font-weight: 600; color: #4a8aff; }
+.sketch-sales .dynamics .target-product-item { font-size: 12px; }
+.sketch-sales .dynamics .target-product-item strong { font-size: 12px; line-height: 18px; font-weight: 600; color: #303133; }
+.sketch-sales .dynamics .target-product-item span { font-size: 12px; line-height: 14px; font-weight: 400; color: #646464; }
+.sketch-sales .customer-status-card h3 { font-size: 14px; line-height: 21px; font-weight: 600; color: #2ba96f; }
+.sketch-sales .dynamics .customer-status-card .ant-tag { font-size: 12px; font-weight: 400; line-height: 21px; color: #303133; }
+.sketch-sales .customer-status-card .period-tag { font-weight: 600; color: #be7900; }
+.sketch-sales .dynamics .customer-concerns { font-size: 12px; line-height: 21px; font-weight: 400; color: #303133; }
+.sketch-sales .metric .metric-title { font-size: 14px; line-height: 20px; font-weight: 400; color: #646464; }
+.sketch-sales .metric-emotion .metric-title { color: #303133; }
+.sketch-sales .emotion-label { font-size: 13px; line-height: 18px; font-weight: 600; }
+.sketch-sales .metric-high .emotion-label { color: #00915f; }
+.sketch-sales .dynamics .metric-reading strong { font-size: 16px; line-height: 28px; font-weight: 600; }
+.sketch-sales .dynamics .metric-emotion .emotion-result { font-size: 16px; }
+.sketch-sales .metric:nth-child(2) .metric-reading { color: #fa701b; }
+.sketch-sales .metric:nth-child(3) .metric-reading { color: #009f68; }
+.sketch-sales .reception-card .reception-status { font-size: 16px; line-height: 22px; font-weight: 600; color: #303133; }
+.sketch-sales .script-copy { font-size: var(--reply-font-size); line-height: var(--reply-line-height); font-weight: 400; color: #303133; }
+.sketch-sales .reception-actions .ant-btn { font-size: 14px; line-height: 20px; font-weight: 400; }
+@media (min-width: 1051px) {
+  .sketch-sales .dynamics-layout { padding-bottom: 4px; }
+}
+.sketch-sales .intent-action-card h3 { font-size: 14px; line-height: 21px; font-weight: 600; }
+.sketch-sales .intent-action-card > div { font-size: 12px; }
+
+.sketch-sales .script-loading .ant-skeleton-paragraph {
+  margin: 0;
+  padding-block: calc((var(--reply-line-height) - var(--reply-font-size)) / 2);
+}
+.sketch-sales .script-loading .ant-skeleton .ant-skeleton-paragraph > li {
+  height: var(--reply-font-size);
+  border-radius: 3px;
+}
+.sketch-sales .script-loading .ant-skeleton .ant-skeleton-paragraph > li + li {
+  margin-top: calc(var(--reply-line-height) - var(--reply-font-size));
+}
+
+.sketch-sales .reception-status { display: flex; align-items: center; gap: 6px; }
+.sketch-sales .sketch-icon-reception-ai { width: 18.07px; height: 15.3px; }

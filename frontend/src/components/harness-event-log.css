@@ -1,0 +1,71 @@
+.harness-event-modal .harness-event-log{display:flex;flex-direction:column;max-height:72vh;min-height:0}
+.harness-event-scope{display:flex;gap:6px;margin:4px 0 14px}
+.harness-event-scope .ant-tag{margin:0;color:#595959;border:0;background:#f5f5f5}
+.harness-event-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;flex-shrink:0}
+.harness-event-request-select{flex:1 1 320px;min-width:200px}
+.harness-active-request{font-size:12px;color:#8c8c8c;overflow-wrap:anywhere;margin:10px 0 0}
+.harness-active-request code{color:#595959;margin-left:6px;font-size:11px}
+.harness-event-count{color:#8c8c8c;font-size:12px;margin:10px 0 14px}
+.harness-event-error{color:#cf1322;padding:10px 12px;background:#fff1f0;border-radius:6px;margin:12px 0}
+.harness-event-scroll{overflow:auto;min-height:0;overscroll-behavior:contain;padding:4px 2px 0;scrollbar-width:none}
+.harness-event-scroll::-webkit-scrollbar,.harness-event-details pre::-webkit-scrollbar{display:none;width:0;height:0}
+.harness-event-scroll:focus-visible{outline:2px solid #91caff;outline-offset:-2px;border-radius:6px}
+.harness-event-list.ant-timeline{padding:4px 0 0}
+.harness-event-entry{padding:0 0 14px;min-width:0}
+.harness-event-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:22px}
+.harness-event-heading strong{font-weight:600;color:#262626}
+.harness-event-heading .ant-tag{margin:0;font-size:11px;line-height:20px;border:0}
+.harness-event-heading time{margin-left:auto;font-size:12px;color:#8c8c8c;font-variant-numeric:tabular-nums}
+.harness-event-seq{font-variant-numeric:tabular-nums;color:#8c8c8c;font-size:11px}
+.harness-event-type{display:block;font-size:11px;color:#8c8c8c;margin:3px 0 6px}
+.harness-event-ids{display:flex;flex-wrap:wrap;gap:6px 18px;color:#595959;font-size:12px;overflow-wrap:anywhere}
+.harness-event-ids code{color:#434343}
+.harness-event-modal .harness-event-details .ant-collapse-header{padding:6px 0!important;font-size:12px;color:#1677ff;align-items:center}
+.harness-event-modal .harness-event-details .ant-collapse-body{padding:0!important}
+.harness-event-details pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f7f9fc;border:1px solid #f0f0f0;border-radius:6px;max-height:280px;overflow:auto;font-size:11px;line-height:1.7;margin:4px 0 0;scrollbar-width:none}
+.harness-reply-elapsed{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding:14px 16px;background:#f0f5ff;border:1px solid #e6efff;border-radius:8px;margin:0;font-variant-numeric:tabular-nums;flex-shrink:0}
+.harness-reply-elapsed strong{font-size:12px;font-weight:500;color:#595959}
+.harness-reply-elapsed>span{font-size:26px;font-weight:600;color:#1677ff;line-height:1.2}
+.harness-reply-elapsed small{font-size:12px;color:#8c8c8c;margin-left:auto}
+@media(max-width:600px){.harness-event-request-select{flex-basis:calc(100% - 45px);min-width:0}.harness-event-heading time{margin-left:0;flex-basis:100%}.harness-reply-elapsed small{margin-left:0;flex-basis:100%}}
+
+.harness-event-interval{color:#8c8c8c;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.harness-event-view{align-self:flex-start;margin:0 0 12px;flex-shrink:0}
+.harness-event-scroll{flex:1 1 auto}
+.harness-event-scroll.is-flow{display:flex;flex-direction:column;overflow:hidden}
+.harness-flow{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+.harness-flow-caption{flex-shrink:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;color:#8c8c8c;font-size:12px;padding:0 0 10px}
+.harness-flow-canvas{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-x pan-y;scrollbar-width:none;border:1px solid #f0f0f0;border-radius:8px;background:#fafafa;overscroll-behavior:contain}
+.harness-flow-canvas::-webkit-scrollbar{display:none}
+.harness-flow-canvas:focus-visible{outline:2px solid #91caff;outline-offset:-2px}
+.harness-flow-diagram{position:relative;margin:0 auto}
+.harness-flow-edges{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.harness-flow-edges path{fill:none;stroke:#bfbfbf;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.harness-flow-node{position:absolute;display:flex;flex-direction:column;gap:0;width:200px;height:80px;text-align:left;padding:0;border:1px solid #d9d9d9;border-radius:8px;background:#fff;font:inherit;color:#262626;transition:border-color .15s,box-shadow .15s}
+.harness-flow-node:hover,.harness-flow-node:focus-visible{border-color:#4096ff;outline:none;box-shadow:0 0 0 2px #e6f4ff}
+.harness-flow-node.is-selected{border-color:#1677ff;box-shadow:0 0 0 2px #e6f4ff}
+.harness-flow-node.is-failed{border-left:3px solid #ff4d4f}
+.harness-flow-node.is-blocked{border-left:3px solid #faad14}
+.harness-flow-node.is-running{border-left:3px solid #1677ff}
+.harness-flow-node-title{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;font-weight:600;line-height:20px}
+.harness-flow-node-seq{color:#8c8c8c;font-size:10px;font-weight:400;font-variant-numeric:tabular-nums}
+.harness-flow-node-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#8c8c8c;font-variant-numeric:tabular-nums}
+.harness-flow-node-meta .ant-tag{font-size:11px;line-height:18px;margin:0;border:0}
+.harness-flow-unassigned{flex-shrink:0;margin-top:12px;font-size:12px;color:#595959}
+.harness-flow-detail-modal .ant-modal-body{scrollbar-width:none;overscroll-behavior:contain}
+.harness-flow-detail-modal .ant-modal-body::-webkit-scrollbar{display:none}
+.harness-flow-detail-modal .harness-event-entry+.harness-event-entry{padding-top:14px;border-top:1px solid #f0f0f0}
+@media(max-width:600px){.harness-flow-caption>span{flex-basis:100%}}
+
+.harness-flow-node-main{display:flex;flex-direction:column;justify-content:center;gap:9px;width:100%;height:78px;flex-shrink:0;padding:12px;border:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:7px}
+.harness-flow-node-main:focus-visible{outline:2px solid #4096ff;outline-offset:-2px}
+.harness-flow-node .harness-flow-expand{width:100%;flex-shrink:0;height:32px;font-size:11px;border-top:1px solid #f0f0f0;border-radius:0}
+.harness-flow-children{display:flex;flex-direction:column;gap:12px;padding:0 10px 12px;min-width:0}
+.harness-flow-child{display:flex;flex-direction:column;justify-content:space-between;gap:4px;height:96px;flex-shrink:0;border:1px solid #d9d9d9;border-radius:6px;background:#fafafa;text-align:left;padding:8px;font:inherit;color:#262626;cursor:pointer;min-width:0}
+.harness-flow-child .harness-flow-node-title{display:block;font-size:12px;overflow-wrap:anywhere;line-height:18px;max-height:36px;overflow:auto}
+.harness-flow-child-kind{font-size:10px;color:#8c8c8c;line-height:14px}
+.harness-flow-child:hover,.harness-flow-child:focus-visible,.harness-flow-child[aria-pressed="true"]{outline:2px solid #91caff;outline-offset:-1px;border-color:#4096ff}
+.harness-flow-child.is-failed{border-left:3px solid #ff4d4f}
+.harness-flow-child.is-awaiting{border-left:3px solid #faad14}
+.harness-flow-child.is-running{border-left:3px solid #1677ff}

@@ -1,0 +1,103 @@
+:root { --customer-panel-width: 260px; }
+/* Shared desktop proportions; typography stays at the Sketch sizes. */
+@media (min-width: 1051px) {
+  :root { --customer-panel-width: clamp(240px, 22vw, 340px); }
+  .workbench {
+    grid-template-columns: var(--customer-panel-width) minmax(0, 1fr) clamp(480px, 39vw, 600px);
+  }
+  .workbench > .panel { min-width: 0; }
+  .sketch-sales .reception-actions { flex-wrap: nowrap; gap: 8px; }
+  .sketch-sales .reception-actions .ant-btn { padding-inline: 9px; }
+  .sketch-sales .dynamics-layout { padding-inline: 16px 10px; }
+}
+
+/* Keep all three panes visible in a 1080px desktop window. */
+@media (min-width: 1051px) and (max-width: 1100px) {
+  :root { --customer-panel-width: 210px; }
+  .workbench {
+    grid-template-columns: var(--customer-panel-width) minmax(0, 1fr) 450px;
+  }
+}
+
+/* On shorter desktops, reclaim spacing without reducing text sizes. */
+@media (min-width: 1051px) and (max-height: 840px) {
+  .sketch-sales .section-title { min-height: 34px; padding-block: 2px; }
+  .sketch-sales .dynamics .dynamics-layout { padding: 4px 10px 4px 12px; }
+  .sketch-sales .target-products { margin: 3px 0 5px; }
+  .sketch-sales .customer-status-card { padding-block: 4px; }
+  .sketch-sales .customer-status-card h3:nth-of-type(2) { margin-top: 4px; }
+  .sketch-sales .intent-action-card { margin-top: 5px; padding-block: 4px; }
+  .sketch-sales .intent-action-card > div { padding-block: 0; }
+  .sketch-sales .intent-action-card > div + div { margin-top: 2px; }
+  .sketch-sales .metrics { padding-top: 3px; gap: 6px; }
+  .sketch-sales .metric { height: 90px; }
+  .sketch-sales .metric-emotion { padding-top: 8px; }
+}
+@media (min-width: 1051px) and (max-height: 840px) {
+  .sketch-sales .customer-status-card h3 { margin-bottom: 2px; }
+  .sketch-sales .intent-action-card h3 { margin-bottom: 2px; }
+  .sketch-sales .intent-action-card > div { line-height: 19px; padding-inline: 5px; }
+  .sketch-sales .recommendation { padding-block: 4px; }
+}
+
+/* The details column scrolls while the heading and metric cards stay in place. */
+.sketch-sales { overscroll-behavior: none; }
+.sketch-sales .intel-scroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  overscroll-behavior: none;
+}
+.sketch-sales .customer-card { flex-shrink: 0; }
+.sketch-sales .dynamics {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.sketch-sales .dynamics > .section-title { flex: 0 0 auto; }
+.sketch-sales .dynamics > .dynamics-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.sketch-sales .dynamics-details {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sketch-sales .script-generation,
+.sketch-sales .target-product-list { overscroll-behavior: none; }
+@media (max-width: 1050px) {
+  .workbench > .sketch-sales { height: clamp(720px, calc(100dvh - 24px), 960px); min-height: 0; }
+  .sketch-sales .intel-scroll { flex: 1 1 0; }
+}
+
+/* Both reception modes share the Sketch button dimensions. */
+.sketch-sales .reception-card .reception-toggle {
+  width: 99px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 3px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  box-shadow: none;
+}
+.sketch-sales .reception-card.is-manual .reception-toggle {
+  border: 1px solid #4a8aff;
+  background: #eef5ff;
+  color: #0c70ff;
+}
+.sketch-sales .reception-card.is-manual .reception-toggle:hover {
+  background: #e2eeff;
+  border-color: #0c70ff;
+  color: #0c70ff;
+}
+.sketch-sales .sketch-icon-transfer-ai { width: 17px; height: 15px; }

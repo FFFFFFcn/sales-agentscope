@@ -1,0 +1,28 @@
+.tools/
+.secrets/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+target/
+.agentscope/
+.idea/
+*.iml
+.DS_Store
+
+# Local runtime data and generated reports
+outputs/
+frontend/playwright-report/
+__pycache__/
+*.py[cod]
+*.log
+*.tsbuildinfo
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx

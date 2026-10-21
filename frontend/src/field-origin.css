@@ -1,0 +1,11 @@
+.field-origin{cursor:help;min-width:0}
+.field-origin:focus-visible{outline:2px solid #1677ff;outline-offset:2px;border-radius:2px}
+.field-origin-tooltip{max-width:min(420px,75vw);font-size:12px;line-height:1.5}
+.field-origin-tooltip>div{display:flex;gap:10px;margin:4px 0}
+.field-origin-tooltip b{flex:none;min-width:72px;font-weight:500;color:#c8d7f0}
+.field-origin-tooltip code,.field-origin-tooltip pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto;color:#fff;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.field-origin-tooltip div>span{color:#fff;overflow-wrap:anywhere}
+
+.hover-hints-toggle{padding:0;border:0;background:transparent;color:inherit;font-family:inherit;line-height:inherit;cursor:pointer;white-space:nowrap}
+.hover-hints-toggle:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+@media(max-width:650px){.hover-hints-toggle{display:inline-flex;font-size:14px}}
